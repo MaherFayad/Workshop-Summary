@@ -1,0 +1,141 @@
+.bubble-chat {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.bubble-chat.rtl {
+  direction: rtl;
+}
+
+.bubble-chat.user {
+  gap: var(--spacing-lg);
+}
+
+.bubble-chat.bot {
+  gap: var(--spacing-md);
+}
+
+/* User Bubble */
+.user-bubble {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  background-color: var(--background-neutral-100);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+}
+
+.rtl .user-bubble {
+  border-radius: var(--radius-lg) 0 var(--radius-lg) var(--radius-lg);
+}
+
+.bubble-label {
+  font-family: var(--font-family-text);
+  font-size: var(--text-xs);
+  line-height: var(--line-height-xs);
+  color: var(--text-secondary-paragraph);
+}
+
+.bubble-message {
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
+  line-height: var(--line-height-md);
+  color: var(--text-default);
+  margin: 0;
+}
+
+/* Bot Avatar */
+.bot-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26.67px;
+  height: 26.67px;
+  padding: 8px;
+  background-color: var(--background-success-50);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+/* Bot Bubble */
+.bot-bubble {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.thinking-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.thinking-label {
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
+  line-height: var(--line-height-md);
+  color: var(--text-secondary-paragraph);
+}
+
+.bot-response {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Actions */
+.bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: var(--background-neutral-100);
+}
+
+.action-btn.active {
+  background-color: var(--background-success-50);
+}
+
+/* Like Buttons */
+.like-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.like-buttons .action-btn {
+  width: 32px;
+  height: 32px;
+}
+

@@ -1,0 +1,29 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.rating-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.rating-star:hover:not(.readonly) {
+  transform: scale(1.1);
+}
+
+.rating-star.readonly {
+  cursor: default;
+}
+
+.rating-star.filled svg path {
+  fill: #f59e0b;
+}
+

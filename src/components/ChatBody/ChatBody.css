@@ -1,0 +1,112 @@
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+  padding: var(--spacing-5xl) var(--spacing-xl);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  min-height: 400px;
+  position: relative;
+}
+
+.chat-body.rtl {
+  direction: rtl;
+}
+
+.chat-body.empty {
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-body-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+}
+
+/* Empty State */
+.chat-body-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 60px 0;
+}
+
+/* Dotted grid background */
+.empty-dots-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background-image: radial-gradient(circle, rgba(156, 163, 175, 0.3) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Green blur/glow effect */
+.empty-blur-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(
+    circle,
+    rgba(27, 131, 84, 0.15) 0%,
+    rgba(27, 131, 84, 0.08) 40%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.empty-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+/* Icon wrapper with gradient background */
+.empty-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 131, 84, 0.15) 0%,
+    rgba(27, 131, 84, 0.05) 100%
+  );
+  box-shadow: 0 0 40px rgba(27, 131, 84, 0.1);
+}
+
+.empty-title {
+  font-family: var(--font-family-text);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--line-height-xl);
+  color: var(--text-default);
+  margin: 0;
+}
+
+.empty-subtitle {
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-md);
+  color: var(--text-secondary-paragraph);
+  margin: 0;
+}

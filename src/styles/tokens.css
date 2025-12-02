@@ -1,0 +1,109 @@
+/* Design Tokens - AZMx Design System */
+:root {
+  /* Colors - Background */
+  --background-primary: #1b8354;
+  --background-primary-50: #f3fcf6;
+  --background-success-50: #ecfdf3;
+  --background-neutral-50: #f9fafb;
+  --background-neutral-100: #f3f4f6;
+  
+  /* Colors - Text */
+  --text-default: #161616;
+  --text-display: #272b2f;
+  --text-primary: #1b8354;
+  --text-primary-paragraph: #3d434b;
+  --text-secondary-paragraph: #6c737f;
+  --text-default-disabled: #9da4ae;
+  --text-oncolor-primary: #ffffff;
+  
+  /* Colors - Border */
+  --border-neutral-primary: #d2d6db;
+  --border-neutral-secondary: #e5e7eb;
+  --border-neutral-tertiary: #f3f4f6;
+  --border-success-light: #abefc6;
+  --border-background-neutral: #d2d6db;
+  
+  /* Colors - Button */
+  --button-background-primary-default: #1b8354;
+  --button-background-neutral-default: #f3f4f6;
+  --button-background-black-pressed: #4e5760;
+  
+  /* Colors - Controls */
+  --controls-border: #6c737f;
+  
+  /* Spacing */
+  --spacing-none: 0px;
+  --spacing-sm: 6px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-2xl: 20px;
+  --spacing-3xl: 24px;
+  --spacing-5xl: 40px;
+  
+  /* Border Radius */
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* Button Spacing */
+  --buttons-lg-gap: 4px;
+  --buttons-lg-padding: 16px;
+  --buttons-md-gap: 4px;
+  --buttons-md-padding: 12px;
+  
+  /* Font Family */
+  --font-family-text: 'IBM Plex Sans Arabic', sans-serif;
+  --font-family-display: 'IBM Plex Sans Arabic', sans-serif;
+  
+  /* Font Sizes */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  
+  /* Line Heights */
+  --line-height-xs: 18px;
+  --line-height-sm: 20px;
+  --line-height-md: 24px;
+  --line-height-lg: 28px;
+  --line-height-xl: 32px;
+  
+  /* Font Weights */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-text);
+  background-color: #ffffff;
+  color: var(--text-default);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Typography Classes */
+.text-xs { font-size: var(--text-xs); line-height: var(--line-height-xs); }
+.text-sm { font-size: var(--text-sm); line-height: var(--line-height-sm); }
+.text-md { font-size: var(--text-md); line-height: var(--line-height-md); }
+.text-lg { font-size: var(--text-lg); line-height: var(--line-height-lg); }
+.text-xl { font-size: var(--text-xl); line-height: var(--line-height-xl); }
+
+.font-regular { font-weight: var(--font-regular); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+

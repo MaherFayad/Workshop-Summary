@@ -1,0 +1,215 @@
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: flex-start;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* RTL overlay - drawer on right side */
+.drawer-overlay.rtl {
+  justify-content: flex-end;
+}
+
+.drawer {
+  width: 360px;
+  height: 100%;
+  background-color: var(--background-neutral-50);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.drawer-overlay.open .drawer {
+  transform: translateX(0);
+}
+
+/* RTL drawer - slides from right */
+.drawer.rtl {
+  direction: rtl;
+  transform: translateX(100%);
+}
+
+.drawer-overlay.open .drawer.rtl {
+  transform: translateX(0);
+}
+
+.drawer-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+}
+
+/* Drawer Search */
+.drawer-search {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+  background-color: var(--background-neutral-100);
+  border: 1px solid var(--border-neutral-tertiary);
+  border-radius: var(--radius-xl);
+}
+
+.drawer-search.rtl {
+  flex-direction: row-reverse;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) var(--spacing-xl);
+}
+
+.drawer-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--background-neutral-100);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.drawer-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  line-height: var(--line-height-md);
+  color: var(--text-default);
+  outline: none;
+  text-align: left;
+}
+
+.drawer-search.rtl .drawer-search-input {
+  text-align: right;
+}
+
+.drawer-search-input::placeholder {
+  color: var(--text-secondary-paragraph);
+}
+
+/* Drawer Section */
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-section-header {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px var(--spacing-xl);
+  width: 100%;
+}
+
+.drawer-section-header span {
+  font-family: var(--font-family-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-sm);
+  color: var(--text-secondary-paragraph);
+  text-align: left;
+  width: 100%;
+}
+
+.drawer-section-header.rtl {
+  justify-content: flex-end;
+}
+
+.drawer-section-header.rtl span {
+  text-align: right;
+}
+
+/* Drawer Destination */
+.drawer-destination {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl) var(--spacing-xl);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.drawer-destination.rtl {
+  flex-direction: row-reverse;
+}
+
+.drawer-destination:hover {
+  background-color: var(--background-neutral-100);
+}
+
+.drawer-destination-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--background-neutral-100);
+  border-radius: 100px;
+}
+
+.drawer-destination-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+}
+
+.drawer-destination-label {
+  position: relative;
+  flex: 1;
+  font-family: var(--font-family-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-sm);
+  color: var(--text-secondary-paragraph);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.drawer-destination.rtl .drawer-destination-label {
+  text-align: right;
+}
+
+.drawer-destination-label.selected {
+  font-weight: var(--font-semibold);
+  color: var(--text-default);
+}
+
+.drawer-destination-label.bold {
+  font-weight: var(--font-semibold);
+  color: var(--text-default);
+}
+
+.drawer-destination-badge {
+  position: relative;
+  font-family: '72', sans-serif;
+  font-size: 14px;
+  font-weight: var(--font-semibold);
+  color: var(--text-default);
+  z-index: 1;
+}
+

@@ -1,0 +1,70 @@
+.thinking-process {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: var(--radius-xl);
+}
+
+.thinking-process.rtl {
+  direction: rtl;
+}
+
+.thinking-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.thinking-title {
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
+  line-height: var(--line-height-md);
+  color: var(--text-secondary-paragraph);
+}
+
+.thinking-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+  gap: var(--spacing-lg);
+  padding-left: var(--spacing-lg);
+  border-left: 1px solid var(--border-neutral-primary);
+  margin-top: var(--spacing-md);
+  opacity: 0.75;
+}
+
+.rtl .thinking-content {
+  padding-left: 0;
+  padding-right: var(--spacing-lg);
+  border-left: none;
+  border-right: 1px solid var(--border-neutral-primary);
+}
+
+.thinking-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-title {
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  line-height: var(--line-height-md);
+  color: var(--text-primary-paragraph);
+  margin: 0;
+}
+
+.step-description {
+  font-family: var(--font-family-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-sm);
+  color: var(--text-primary-paragraph);
+  margin: 0;
+}
+

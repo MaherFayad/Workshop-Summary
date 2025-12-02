@@ -1,0 +1,16 @@
+.home-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  width: 100%;
+}
+
+.home-indicator-bar {
+  width: 89px;
+  height: 5px;
+  background-color: var(--button-background-black-pressed);
+  border-radius: 100px;
+}
+

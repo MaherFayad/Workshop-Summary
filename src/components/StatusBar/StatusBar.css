@@ -1,0 +1,77 @@
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  width: 100%;
+}
+
+.status-bar.rtl {
+  flex-direction: row-reverse;
+}
+
+.status-bar-left {
+  display: inline-grid;
+}
+
+.status-time {
+  font-family: var(--font-family-text);
+  font-size: 15px;
+  font-weight: var(--font-semibold);
+  color: var(--text-default);
+}
+
+.status-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 10px;
+}
+
+.signal-bar {
+  width: 3px;
+  background-color: var(--text-default);
+  border-radius: 1px;
+}
+
+.status-wifi {
+  color: var(--text-default);
+  display: flex;
+  align-items: center;
+}
+
+.status-battery {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.battery-body {
+  width: 22px;
+  height: 11px;
+  border: 1px solid var(--text-default);
+  border-radius: 3px;
+  padding: 1px;
+  display: flex;
+  align-items: center;
+}
+
+.battery-level {
+  height: 100%;
+  background-color: var(--text-default);
+  border-radius: 1px;
+}
+
+.battery-cap {
+  width: 2px;
+  height: 4px;
+  background-color: var(--text-default);
+  border-radius: 0 1px 1px 0;
+}
+

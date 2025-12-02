@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AZMx - مساعد الذكاء الاصطناعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors */
+            --background-white: #ffffff;
+            --background-primary: #1b8354;
+            --background-neutral-50: #f9fafb;
+            --background-neutral-100: #f3f4f6;
+            --border-neutral-primary: #d2d6db;
+            --border-neutral-tertiary: #f3f4f6;
+            --text-default: #161616;
+            --text-display: #272b2f;
+            --text-secondary: #6c737f;
+            --text-disabled: #9da4ae;
+            --text-oncolor: #ffffff;
+            --button-neutral-default: #f3f4f6;
+            --button-neutral-pressed: #e5e7eb;
+            --button-black-pressed: #4e5760;
+            --alpha-white-50: rgba(255, 255, 255, 0.5);
+            --alpha-white-70: rgba(255, 255, 255, 0.7);
+            --alpha-white-80: rgba(255, 255, 255, 0.8);
+            
+            /* Spacing */
+            --spacing-none: 0px;
+            --spacing-sm: 6px;
+            --spacing-md: 8px;
+            --spacing-lg: 12px;
+            --spacing-xl: 16px;
+            --spacing-2xl: 20px;
+            --spacing-3xl: 24px;
+            --spacing-6xl: 48px;
+            --spacing-7xl: 64px;
+            
+            /* Radius */
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Typography */
+            --font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8f0e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .phone-frame {
+            width: 100%;
+            max-width: 440px;
+            height: 956px;
+            background: var(--background-white);
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 
+                0 50px 100px -20px rgba(0, 0, 0, 0.15),
+                0 30px 60px -30px rgba(0, 0, 0, 0.2),
+                inset 0 0 0 12px #1a1a1a;
+            position: relative;
+        }
+        
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 34px;
+            background: #1a1a1a;
+            border-radius: 0 0 24px 24px;
+            z-index: 100;
+        }
+        
+        .app-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 8px;
+            padding-top: 0;
+            padding-bottom: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            padding-top: 44px;
+        }
+        
+        .time {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-default);
+        }
+        
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-icons svg {
+            height: 12px;
+        }
+        
+        /* Top Bar */
+        .topbar {
+            background: linear-gradient(to bottom, var(--background-white) 63%, var(--alpha-white-80) 88%, transparent 100%);
+            padding: var(--spacing-md) var(--spacing-md) var(--spacing-2xl);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 10;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: var(--button-neutral-default);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:hover {
+            background: var(--button-neutral-pressed);
+            transform: scale(1.05);
+        }
+        
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .nav-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-default);
+        }
+        
+        /* Chat Body */
+        .chat-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
+            border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xl) var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        /* Background Effects */
+        .bg-blur {
+            position: absolute;
+            top: 26px;
+            left: 0;
+            width: 350px;
+            height: 217px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .bg-blur::before,
+        .bg-blur::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+        
+        .bg-blur::before {
+            width: 186px;
+            height: 186px;
+            background: linear-gradient(135deg, #1b8354 0%, #2dd4bf 100%);
+            top: 30px;
+            right: 0;
+        }
+        
+        .bg-blur::after {
+            width: 186px;
+            height: 186px;
+            background: linear-gradient(135deg, #1b8354 0%, #22c55e 100%);
+            top: 0;
+            right: 164px;
+        }
+        
+        .bg-dots {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 519px;
+            height: 472px;
+            background-image: radial-gradient(circle, #d2d6db 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Main Content */
+        .chat-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-6xl);
+            justify-content: center;
+            padding-top: var(--spacing-7xl);
+            padding-bottom: var(--spacing-xl);
+            overflow-y: auto;
+        }
+        
+        /* AI Circle */
+        .ai-circle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .ai-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: var(--radius-full);
+            background: var(--background-white);
+            border: 1px solid var(--alpha-white-50);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                inset 0 -6px 21px 0 var(--alpha-white-70),
+                0 8px 32px rgba(27, 131, 84, 0.15);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: inset 0 -6px 21px 0 var(--alpha-white-70), 0 8px 32px rgba(27, 131, 84, 0.15); }
+            50% { box-shadow: inset 0 -6px 21px 0 var(--alpha-white-70), 0 12px 48px rgba(27, 131, 84, 0.25); }
+        }
+        
+        .ai-circle-inner {
+            position: absolute;
+            width: 133px;
+            height: 96px;
+            left: -18px;
+            top: 13px;
+            background: linear-gradient(180deg, rgba(27, 131, 84, 0.1) 0%, rgba(27, 131, 84, 0.05) 100%);
+            border-radius: 50%;
+        }
+        
+        .ai-circle-highlight {
+            position: absolute;
+            width: 54px;
+            height: 50px;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%) translateX(27px) rotate(38deg);
+            background: var(--background-white);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .ai-stars {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .ai-stars svg {
+            width: 36px;
+            height: 36px;
+            color: var(--background-primary);
+        }
+        
+        .greeting-text {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+            color: var(--text-default);
+        }
+        
+        /* Timeline Cards Section */
+        .timeline-section {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: flex-end;
+        }
+        
+        .timeline-cards {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            justify-content: flex-end;
+        }
+        
+        .timeline-cards::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .timeline-card {
+            flex-shrink: 0;
+            width: 320px;
+            background: var(--background-neutral-100);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            display: flex;
+            gap: var(--spacing-3xl);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .timeline-card-gradient {
+            position: absolute;
+            top: 0;
+            left: 44%;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to left, #f3f4f6 76%, transparent 96%);
+            z-index: 1;
+        }
+        
+        .timeline-card-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            align-items: flex-end;
+            text-align: right;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .timeline-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 28px;
+            color: var(--text-default);
+        }
+        
+        .timeline-card-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 20px;
+            color: var(--text-default);
+        }
+        
+        .timeline-status {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        
+        .timeline-node {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            width: 120px;
+        }
+        
+        .timeline-node-date {
+            font-size: 14px;
+            color: var(--text-disabled);
+            text-align: right;
+            width: 100%;
+        }
+        
+        .timeline-node-indicator {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 16px;
+        }
+        
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .timeline-dot.filled {
+            background: var(--background-primary);
+        }
+        
+        .timeline-dot.current {
+            width: 16px;
+            height: 16px;
+            background: var(--background-primary);
+            position: relative;
+        }
+        
+        .timeline-dot.current::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .timeline-dot.empty {
+            border: 2px solid var(--border-neutral-primary);
+            background: transparent;
+        }
+        
+        .timeline-line {
+            flex: 1;
+            height: 2px;
+            min-width: 20px;
+        }
+        
+        .timeline-line.active {
+            background: var(--background-primary);
+        }
+        
+        .timeline-line.inactive {
+            background: var(--border-neutral-primary);
+        }
+        
+        .timeline-node-title {
+            font-size: 14px;
+            color: var(--text-display);
+            text-align: right;
+            width: 100%;
+        }
+        
+        /* Common Requests Section */
+        .faq-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        
+        .faq-title {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 28px;
+            color: var(--text-default);
+            text-align: right;
+            width: 100%;
+        }
+        
+        .faq-options {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            justify-content: flex-end;
+        }
+        
+        .faq-options::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .option-card {
+            flex-shrink: 0;
+            width: 200px;
+            height: 88px;
+            background: var(--background-neutral-50);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .option-card:hover {
+            background: var(--background-white);
+            border-color: var(--background-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(27, 131, 84, 0.1);
+        }
+        
+        .option-card-title {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 24px;
+            color: var(--text-default);
+            text-align: right;
+        }
+        
+        .option-card-arrow {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            background: var(--button-neutral-pressed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .option-card:hover .option-card-arrow {
+            background: var(--background-primary);
+        }
+        
+        .option-card-arrow svg {
+            width: 14px;
+            height: 14px;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+        
+        .option-card:hover .option-card-arrow svg {
+            color: var(--text-oncolor);
+        }
+        
+        /* Chat Input */
+        .chat-input-container {
+            padding: 0 0 32px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+        
+        .chat-input-field {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--background-neutral-100);
+            border: 1px solid var(--border-neutral-tertiary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+        }
+        
+        .voice-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: var(--background-neutral-50);
+            border: 1px solid var(--border-neutral-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .voice-btn:hover {
+            background: var(--background-primary);
+            border-color: var(--background-primary);
+        }
+        
+        .voice-btn:hover svg {
+            color: var(--text-oncolor);
+        }
+        
+        .voice-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+        
+        .input-placeholder {
+            font-size: 16px;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+        
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: transparent;
+            border: 1px solid var(--border-neutral-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        
+        .add-btn:hover {
+            background: var(--background-neutral-100);
+            border-color: var(--border-neutral-primary);
+        }
+        
+        .add-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-default);
+        }
+        
+        /* Home Indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 89px;
+            height: 5px;
+            background: var(--button-black-pressed);
+            border-radius: 100px;
+        }
+        
+        /* Screen Views */
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        /* Chat Messages Screen */
+        .messages-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: var(--spacing-xl);
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .message-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .message {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .message.user {
+            align-items: flex-end;
+        }
+        
+        .message.ai {
+            align-items: flex-start;
+        }
+        
+        .message-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .message-bubble {
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            max-width: 85%;
+        }
+        
+        .message.user .message-bubble {
+            background: var(--background-neutral-100);
+            border-top-left-radius: var(--radius-xl);
+            border-top-right-radius: var(--radius-lg);
+        }
+        
+        .message.ai .message-bubble {
+            background: transparent;
+        }
+        
+        .message-text {
+            font-size: 16px;
+            line-height: 24px;
+            color: var(--text-default);
+        }
+        
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .ai-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .ai-indicator svg {
+            width: 16px;
+            height: 16px;
+            color: var(--background-primary);
+        }
+        
+        .thinking-link {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        
+        .thinking-link:hover {
+            color: var(--background-primary);
+        }
+        
+        .message-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+        
+        .action-btn {
+            width: 24px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            opacity: 1;
+        }
+        
+        .action-btn svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+        }
+        
+        /* Rating Section */
+        .rating-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .rating-star {
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .rating-star:hover {
+            transform: scale(1.2);
+        }
+        
+        .rating-star svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .rating-star.filled svg {
+            color: #f97316;
+            fill: #f97316;
+        }
+        
+        .rating-star.empty svg {
+            color: #d2d6db;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+            
+            .phone-frame {
+                border-radius: 0;
+                height: 100vh;
+                max-width: 100%;
+                box-shadow: none;
+            }
+            
+            .phone-notch {
+                display: none;
+            }
+            
+            .status-bar {
+                padding-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+        
+        <div class="app-container">
+            <!-- Welcome Screen -->
+            <div class="screen active" id="welcome-screen">
+                <!-- Top Bar -->
+                <div class="topbar">
+                    <div class="status-bar">
+                        <div class="time">9:41</div>
+                        <div class="status-icons">
+                            <svg viewBox="0 0 18 12" fill="currentColor">
+                                <path d="M1 4h2v8H1zM5 2h2v10H5zM9 0h2v12H9zM13 3h2v9h-2z"/>
+                            </svg>
+                            <svg viewBox="0 0 16 12" fill="currentColor">
+                                <path d="M8 2.4c2.6 0 5 1.3 6.5 3.4l1-1.2C13.6 2.2 10.9.8 8 .8S2.4 2.2.5 4.6l1 1.2C3 3.7 5.4 2.4 8 2.4zm0 3c1.5 0 2.9.7 3.8 2l1-1.2c-1.2-1.5-3-2.4-4.8-2.4s-3.6.9-4.8 2.4l1 1.2c.9-1.3 2.3-2 3.8-2zm0 3c.8 0 1.5.4 2 1l1-1.2c-.8-1-2-1.6-3-1.6s-2.2.6-3 1.6l1 1.2c.5-.6 1.2-1 2-1z"/>
+                            </svg>
+                            <svg viewBox="0 0 25 12" fill="currentColor">
+                                <rect x="0" y="1" width="21" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none"/>
+                                <rect x="2" y="3" width="17" height="6" rx="1" fill="currentColor"/>
+                                <rect x="22" y="4" width="2" height="4" rx="0.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="6" x2="20" y2="6"/>
+                                <line x1="4" y1="12" x2="16" y2="12"/>
+                                <line x1="4" y1="18" x2="12" y2="18"/>
+                            </svg>
+                        </button>
+                        <button class="nav-btn" onclick="showScreen('chat-screen')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chat Body -->
+                <div class="chat-body">
+                    <div class="bg-blur"></div>
+                    <div class="bg-dots"></div>
+                    
+                    <div class="chat-content">
+                        <!-- AI Circle -->
+                        <div class="ai-circle-container">
+                            <div class="ai-circle">
+                                <div class="ai-circle-inner"></div>
+                                <div class="ai-circle-highlight"></div>
+                                <div class="ai-stars">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/>
+                                        <path d="M5 5L4 7l-2 1 2 1 1 2 1-2 2-1-2-1-1-2z" opacity="0.6"/>
+                                        <path d="M19 3l-.7 1.3L17 5l1.3.7.7 1.3.7-1.3L21 5l-1.3-.7L19 3z" opacity="0.6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="greeting-text">
+                                يا هلا أبو خالد.<br>
+                                كيف أقدر أخدمك اليوم؟
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Cards -->
+                        <div class="timeline-section">
+                            <div class="timeline-cards">
+                                <div class="timeline-card" onclick="showScreen('chat-screen')">
+                                    <div class="timeline-card-gradient"></div>
+                                    <div class="timeline-card-info">
+                                        <div class="timeline-card-title">شكوى مالية</div>
+                                        <div class="timeline-card-subtitle">MOJ-A360-1121</div>
+                                    </div>
+                                    <div class="timeline-status">
+                                        <div class="timeline-node">
+                                            <div class="timeline-node-date">Jul 00</div>
+                                            <div class="timeline-node-indicator">
+                                                <div class="timeline-dot filled"></div>
+                                                <div class="timeline-line active"></div>
+                                            </div>
+                                            <div class="timeline-node-title">تم التقديم</div>
+                                        </div>
+                                        <div class="timeline-node">
+                                            <div class="timeline-node-date">اليوم</div>
+                                            <div class="timeline-node-indicator">
+                                                <div class="timeline-line active"></div>
+                                                <div class="timeline-dot current"></div>
+                                                <div class="timeline-line inactive"></div>
+                                            </div>
+                                            <div class="timeline-node-title">التدقيق المالي</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timeline-card">
+                                    <div class="timeline-card-gradient"></div>
+                                    <div class="timeline-card-info">
+                                        <div class="timeline-card-title">إسم الطلب</div>
+                                        <div class="timeline-card-subtitle">شكوى مالية</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Common Requests -->
+                        <div class="faq-section">
+                            <div class="faq-title">الطلبات الشائعة</div>
+                            <div class="faq-options">
+                                <div class="option-card" onclick="showScreen('chat-screen')">
+                                    <div class="option-card-title">اعتراض على قرار</div>
+                                    <div class="option-card-arrow">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="option-card">
+                                    <div class="option-card-title">حجز موعد</div>
+                                    <div class="option-card-arrow">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="option-card">
+                                    <div class="option-card-title">استفسار عام</div>
+                                    <div class="option-card-arrow">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input">
+                        <div class="chat-input-field">
+                            <button class="voice-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="3" height="14" rx="1.5"/>
+                                    <rect x="10.5" y="5" width="3" height="8" rx="1.5"/>
+                                    <rect x="16" y="8" width="3" height="5" rx="1.5"/>
+                                </svg>
+                            </button>
+                            <div class="input-placeholder">اكتب رسالتك هنا ...</div>
+                        </div>
+                        <button class="add-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Screen -->
+            <div class="screen" id="chat-screen">
+                <!-- Top Bar -->
+                <div class="topbar">
+                    <div class="status-bar">
+                        <div class="time">9:41</div>
+                        <div class="status-icons">
+                            <svg viewBox="0 0 18 12" fill="currentColor">
+                                <path d="M1 4h2v8H1zM5 2h2v10H5zM9 0h2v12H9zM13 3h2v9h-2z"/>
+                            </svg>
+                            <svg viewBox="0 0 16 12" fill="currentColor">
+                                <path d="M8 2.4c2.6 0 5 1.3 6.5 3.4l1-1.2C13.6 2.2 10.9.8 8 .8S2.4 2.2.5 4.6l1 1.2C3 3.7 5.4 2.4 8 2.4zm0 3c1.5 0 2.9.7 3.8 2l1-1.2c-1.2-1.5-3-2.4-4.8-2.4s-3.6.9-4.8 2.4l1 1.2c.9-1.3 2.3-2 3.8-2zm0 3c.8 0 1.5.4 2 1l1-1.2c-.8-1-2-1.6-3-1.6s-2.2.6-3 1.6l1 1.2c.5-.6 1.2-1 2-1z"/>
+                            </svg>
+                            <svg viewBox="0 0 25 12" fill="currentColor">
+                                <rect x="0" y="1" width="21" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none"/>
+                                <rect x="2" y="3" width="17" height="6" rx="1" fill="currentColor"/>
+                                <rect x="22" y="4" width="2" height="4" rx="0.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="6" x2="20" y2="6"/>
+                                <line x1="4" y1="12" x2="16" y2="12"/>
+                                <line x1="4" y1="18" x2="12" y2="18"/>
+                            </svg>
+                        </button>
+                        <button class="nav-btn" onclick="showScreen('welcome-screen')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Messages -->
+                <div class="chat-body">
+                    <div class="bg-dots"></div>
+                    
+                    <div class="messages-container">
+                        <!-- User Message -->
+                        <div class="message user">
+                            <div class="message-label">أنت</div>
+                            <div class="message-bubble">
+                                <div class="message-text">أريد معرفة معلومات أكثر</div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Response 1 -->
+                        <div class="message ai">
+                            <div class="message-bubble">
+                                <div class="ai-header">
+                                    <div class="ai-indicator">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="thinking-link">
+                                        عرض التفكير
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="message-text">
+                                    بعد ما راجعنا السجلات، اكتشفنا خطأ تقني في الفوترة. تم الموافقة على استرداد مبلغ 300 ريال، ويبوصل المبلغ لحسابك البنكي خلال 48 ساعة.
+                                </div>
+                                <div class="message-actions">
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="1 4 1 10 7 10"/>
+                                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Response 2 with Rating -->
+                        <div class="message ai">
+                            <div class="message-bubble">
+                                <div class="ai-header">
+                                    <div class="ai-indicator">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="thinking-link">
+                                        عرض التفكير
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="message-text">
+                                    إذا تفضلت أبو خالد تقدر تقيم الخدمة لتساعدنا علي خدمتكم باحسن شكل
+                                </div>
+                                <div class="rating-container">
+                                    <div class="rating-star filled" onclick="setRating(1)">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rating-star filled" onclick="setRating(2)">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rating-star filled" onclick="setRating(3)">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rating-star empty" onclick="setRating(4)">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rating-star empty" onclick="setRating(5)">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="message-actions">
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="1 4 1 10 7 10"/>
+                                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Response 3 -->
+                        <div class="message ai">
+                            <div class="message-bubble">
+                                <div class="ai-header">
+                                    <div class="ai-indicator">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="thinking-link">
+                                        عرض التفكير
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="message-text">
+                                    تقدر توضح لي أكثر؟ وش اللي أعجبك في الخدمة، ووش المشاكل اللي واجهتك؟
+                                </div>
+                                <div class="message-actions">
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="1 4 1 10 7 10"/>
+                                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input">
+                        <div class="chat-input-field">
+                            <button class="voice-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="3" height="14" rx="1.5"/>
+                                    <rect x="10.5" y="5" width="3" height="8" rx="1.5"/>
+                                    <rect x="16" y="8" width="3" height="5" rx="1.5"/>
+                                </svg>
+                            </button>
+                            <input type="text" class="input-field-text" placeholder="اكتب رسالة..." style="border: none; background: transparent; outline: none; font-family: var(--font-family); font-size: 16px; color: var(--text-default); text-align: right; flex: 1; margin: 0 16px;">
+                        </div>
+                        <button class="add-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+    
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        function setRating(rating) {
+            const stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('filled');
+                    star.classList.remove('empty');
+                } else {
+                    star.classList.remove('filled');
+                    star.classList.add('empty');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

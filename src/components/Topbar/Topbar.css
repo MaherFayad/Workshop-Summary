@@ -1,0 +1,42 @@
+.topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px;
+  padding-bottom: 20px;
+  background: linear-gradient(180deg, #ffffff 63%, rgba(255, 255, 255, 0.8) 88.5%, rgba(255, 255, 255, 0) 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.topbar.rtl {
+  direction: rtl;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.topbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--background-neutral-100);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.topbar-btn:hover {
+  background-color: var(--border-neutral-primary);
+}
+
+.topbar-btn:active {
+  transform: scale(0.95);
+}
+

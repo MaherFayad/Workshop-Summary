@@ -1,0 +1,47 @@
+.quick-access-grid {
+  display: flex;
+  gap: var(--spacing-lg);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-md);
+}
+
+.quick-access-grid.rtl {
+  direction: rtl;
+}
+
+.quick-access-card {
+  position: relative;
+  width: 160px;
+  min-width: 160px;
+  height: 224px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.quick-access-card:hover {
+  transform: translateY(-2px);
+}
+
+.quick-access-card.rtl {
+  direction: rtl;
+}
+
+.quick-access-card.rtl .card-bg-svg {
+  transform: scaleX(-1);
+}
+
+.card-bg-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-svg-title {
+  font-family: var(--font-family-text);
+  font-size: 16px;
+  font-weight: 500;
+  fill: #3D434B;
+}
+
+.quick-access-card.rtl .card-svg-title {
+  text-anchor: end;
+}

@@ -1,0 +1,204 @@
+.chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.chat-input-wrapper.rtl {
+  direction: rtl;
+}
+
+.chat-input-attachment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-input-attachment:hover {
+  background-color: var(--background-neutral-100);
+}
+
+.chat-input-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--background-neutral-50);
+  border: 1px solid var(--border-neutral-tertiary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-md);
+  padding-left: var(--spacing-xl);
+  gap: var(--spacing-lg);
+}
+
+.rtl .chat-input-container {
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-xl);
+}
+
+.chat-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-family-text);
+  font-size: var(--text-md);
+  line-height: var(--line-height-md);
+  color: var(--text-default);
+  outline: none;
+}
+
+.chat-input::placeholder {
+  color: var(--text-secondary-paragraph);
+}
+
+.chat-input-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.chat-input-voice,
+.chat-input-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--border-neutral-tertiary);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-input-voice {
+  background-color: var(--background-neutral-50);
+}
+
+.chat-input-voice:hover {
+  background-color: var(--background-neutral-100);
+}
+
+.chat-input-voice.recording {
+  background-color: var(--background-primary);
+  border-color: var(--background-primary);
+}
+
+.chat-input-send {
+  background-color: var(--background-primary);
+  border-color: var(--background-primary);
+}
+
+.chat-input-send:hover {
+  opacity: 0.9;
+}
+
+/* Voice Button Standalone - matches Figma design */
+.voice-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--buttons-lg-gap, 4px);
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background-color: var(--background-neutral-50, #f9fafb);
+  border: 1px solid var(--border-neutral-tertiary, #f3f4f6);
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.voice-button:hover {
+  background-color: var(--background-neutral-100);
+}
+
+.voice-button.active {
+  padding: 0 var(--buttons-lg-padding, 16px);
+  background-color: var(--button-background-primary-default, #1b8354);
+  border-color: var(--button-background-primary-default, #1b8354);
+}
+
+.voice-button-label {
+  font-family: var(--font-family-text, 'IBM Plex Sans Arabic', sans-serif);
+  font-size: var(--text-md, 16px);
+  font-weight: var(--font-medium, 500);
+  color: var(--text-oncolor-primary, #ffffff);
+  line-height: var(--line-height-md, 24px);
+  white-space: nowrap;
+}
+
+/* Voice Wave Icon Animation */
+.voice-wave-icon {
+  display: block;
+}
+
+.voice-wave-icon.voice-wave-animated .voice-bar {
+  transform-origin: center;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.voice-wave-icon.voice-wave-animated .bar-1 {
+  animation: voiceBar1 0.4s ease-in-out infinite alternate;
+}
+
+.voice-wave-icon.voice-wave-animated .bar-2 {
+  animation: voiceBar2 0.5s ease-in-out infinite alternate;
+  animation-delay: 0.1s;
+}
+
+.voice-wave-icon.voice-wave-animated .bar-3 {
+  animation: voiceBar3 0.6s ease-in-out infinite alternate;
+  animation-delay: 0.05s;
+}
+
+.voice-wave-icon.voice-wave-animated .bar-4 {
+  animation: voiceBar4 0.5s ease-in-out infinite alternate;
+  animation-delay: 0.15s;
+}
+
+.voice-wave-icon.voice-wave-animated .bar-5 {
+  animation: voiceBar5 0.4s ease-in-out infinite alternate;
+  animation-delay: 0.2s;
+}
+
+@keyframes voiceBar1 {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.5); }
+}
+
+@keyframes voiceBar2 {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.6); }
+}
+
+@keyframes voiceBar3 {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.4); }
+}
+
+@keyframes voiceBar4 {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.65); }
+}
+
+@keyframes voiceBar5 {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.55); }
+}
+
